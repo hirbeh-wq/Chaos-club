@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.svg">
+<title>CHAOS CLUB</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main class="shell">
+<header><div><div class="eyebrow">MULTIPLAYER PARTY MAYHEM</div><h1>CHAOS <span>CLUB</span></h1><p>Friends today. Enemies tomorrow.</p></div><div class="live"><i></i> LIVE ARENA</div></header>
+<section id="lobby" class="panel">
+<label for="name">YOUR PLAYER NAME</label><input id="name" maxlength="16" value="PLAYER 01">
+<div class="actions"><button id="quick" class="primary">⚡ QUICK PLAY</button><button id="create">＋ PRIVATE ROOM</button></div>
+<div class="join"><input id="roomCode" maxlength="6" placeholder="ROOM CODE"><button id="join">JOIN</button></div>
+<p class="hint">Quick Play finds an open public room. Create a private room and share its code with friends.</p>
+</section>
+<section id="game" class="hidden">
+<div class="bar"><div><b id="roomLabel">ROOM —</b><span id="status">Waiting for players</span></div><button id="start" class="primary">START CHAOS</button></div>
+<div class="arena-wrap"><canvas id="arena" width="900" height="560"></canvas><div id="toast"></div></div>
+<div class="mobile-controls">
+<div class="dpad">
+<button data-dir="up" aria-label="Move up">▲</button>
+<div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+</div><div class="control-tip">HOLD TO MOVE</div>
+</div>
+<div class="below"><div><b>PLAYERS</b><ol id="roster"></ol></div><div><b>HOW TO PLAY</b><p>Stay inside the glowing safe zone. Avoid the shrinking edge. Be the last player standing.</p></div></div>
+</section>
+<section id="result" class="panel hidden"><div class="eyebrow">ARENA REPORT</div><h2 id="winner">CHAOS REIGNS</h2><p id="resultText"></p><button id="again" class="primary">BACK TO LOBBY</button></section>
+<footer>CHAOS CLUB · iPhone-friendly multiplayer prototype</footer>
+</main><script src="/socket.io/socket.io.js"></script><script src="game.js"></script></body></html>
